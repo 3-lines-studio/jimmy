@@ -1,5 +1,5 @@
 name: jimmy
-host: contabo-internal
+host: internal-2
 runtime: oci
 image: ghcr.io/3-lines-studio/jimmy
 domains:

@@ -1,19 +1,27 @@
 name: jimmy
 host: contabo-internal
+runtime: oci
 image: ghcr.io/3-lines-studio/jimmy
 domains:
   - jimmy.3lines.studio
-compose: compose.yaml
 env:
   file: .env
+  keep: true
+secrets:
+  - OPENAI_API_KEY
 # One process owns /data and polls the transports; two slots would answer twice.
 strategy: restart
 tls: http
 
 web:
-  service: jimmy
   port: 8080
   health_path: /login
+  memory_mb: 1024
+  cpus: 1.0
+  volumes:
+    - /data
+  env:
+    JIMMY_WEB_PORT: "8080"
 
 build:
   context: .
